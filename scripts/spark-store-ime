@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -u
+
+BIN=/opt/spark-store/bin/spark-store
+unset ELECTRON_RUN_AS_NODE NODE_OPTIONS
+
+if [ "${SPARK_STORE_IME:-wayland}" = "x11" ]; then
+  export GTK_IM_MODULE=fcitx
+  export QT_IM_MODULE=fcitx
+  export XMODIFIERS=@im=fcitx
+  unset ELECTRON_OZONE_PLATFORM_HINT
+  exec "$BIN" --no-sandbox --ozone-platform=x11 "$@"
+fi
+
+export ELECTRON_OZONE_PLATFORM_HINT=wayland
+exec "$BIN" --no-sandbox \
+  --ozone-platform=wayland \
+  --enable-wayland-ime \
+  --wayland-text-input-version=3 \
+  "$@"

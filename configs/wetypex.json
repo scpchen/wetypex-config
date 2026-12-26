@@ -1,0 +1,10 @@
+{
+    "candidate_label_style": "fcitx",
+    "candidate_size": 14,
+    "device_clipboard_sync": true,
+    "device_dictionary_sync": true,
+    "device_phrase_sync": true,
+    "theme_mode": 0,
+    "voice_hold_shortcut": true,
+    "voice_launch_shortcut": false
+}
